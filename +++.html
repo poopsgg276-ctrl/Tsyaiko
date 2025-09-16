@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Vidéo mobile</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #000;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      height: auto;
+      max-height: 100vh;
+      border-radius: 10px;
+    }
+    #info {
+      color: white;
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 18px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <video id="maVideo" src="hendry.mp4" loop muted autoplay playsinline></video>
+  <div id="info">Touchez la vidéo pour activer le son</div>
+
+  <script>
+    const video = document.getElementById('maVideo');
+    const info = document.getElementById('info');
+
+    // Essaie de lancer la vidéo automatiquement en silencieux
+    video.play().catch(() => {});
+
+    // Au premier clic, activer le son
+    const activerSon = () => {
+      video.muted = false;   // active le son
+      video.play();          // relance la vidéo
+      info.style.display = 'none';
+      document.body.removeEventListener('click', activerSon);
+      document.body.removeEventListener('touchstart', activerSon);
+    };
+
+    // Écoute le clic et le toucher
+    document.body.addEventListener('click', activerSon);
+    document.body.addEventListener('touchstart', activerSon);
+  </script>
+
+</body>
+</html>>
